@@ -28,3 +28,10 @@ Most Morse code libraries either try to cover every punctuation mark and prosign
 - A slash token with no surrounding words is ignored, so `decode('/ ... /')` returns `'S'`.
 
 The public API is `encode(text)` and `decode(morse)`, plus the `MORSE_TABLE` and `REVERSE_TABLE` objects if you need the raw mapping.
+
+## Design notes
+
+The window stores values eagerly rather than keeping running aggregates. Running
+sums drift with floating point over long streams, and recomputing from a small
+buffer is cheap enough that the drift is not worth the speed.
+
