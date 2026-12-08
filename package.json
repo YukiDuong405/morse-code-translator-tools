@@ -1,6 +1,6 @@
 {
   "name": "morse-code-translator-tools",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Encode and decode text using International Morse Code, with spaces between dot-dash characters and a slash between words.",
   "type": "module",
   "main": "src/index.js",
